@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mausobu Store | Timor-Leste Culture Streetwear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Bebas Neue untuk gaya streetwear -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        timorRed: '#DC241F',
+                        timorYellow: '#FFC726',
+                        darkBg: '#0B0B0D',
+                        cardBg: '#141418',
+                        cardBorder: '#24242C'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar dan Pola Tais Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DC241F;
+        }
+        .tais-pattern {
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(220, 36, 31, 0.06) 0px,
+                rgba(220, 36, 31, 0.06) 10px,
+                rgba(255, 199, 38, 0.06) 10px,
+                rgba(255, 199, 38, 0.06) 20px,
+                transparent 20px,
+                transparent 30px
+            );
+        }
+        .shirt-shadow {
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.75));
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-zinc-100 font-sans antialiased selection:bg-timorRed selection:text-white">
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 bg-darkBg/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-timorRed via-red-700 to-black border border-timorYellow/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <span class="font-display text-2xl text-timorYellow tracking-wider">M</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl sm:text-3xl tracking-wider text-white block leading-none">MAUSOBU <span class="text-timorRed">STORE</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block">Dili • Timor-Leste</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#beranda" class="hover:text-timorYellow transition-colors">Beranda</a>
+                    <a href="#katalog" class="hover:text-timorYellow transition-colors">Koleksi Kaos</a>
+                    <a href="#filosofi" class="hover:text-timorYellow transition-colors">Filosofi Kami</a>
+                    <a href="#kontak" class="hover:text-timorYellow transition-colors">Lokasi & Kontak</a>
+                </div>
+
+                <!-- Tombol Keranjang -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-timorYellow/50 px-4 py-2.5 rounded-xl transition-all active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-timorYellow text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Keranjang</span>
+                        <span id="cart-badge" class="bg-timorRed text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section id="beranda" class="relative overflow-hidden tais-pattern border-b border-zinc-800/80">
+        <!-- Aksen Cahaya Latar -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-timorRed/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-timorYellow/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-xs font-semibold tracking-wider uppercase text-timorYellow mb-6">
+                        <span class="w-2 h-2 rounded-full bg-timorRed animate-ping"></span>
+                        Koleksi Terbatas • Kultura Timor-Leste
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl tracking-wide text-white leading-[0.95] mb-6">
+                        IDENTIDADE IHA <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-timorRed via-red-500 to-timorYellow">KADA FIO HENA.</span>
+                    </h1>
+                    <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Pakaian distro premium yang memadukan estetika streetwear modern dengan jiwa budaya Timor-Leste. Dari mitologi <span class="text-white font-semibold">Lafaek</span>, keagungan <span class="text-white font-semibold">Uma Lulik</span>, hingga ungkapan Tetun yang lahir dari jalanan Dili.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-timorRed hover:bg-red-600 text-white font-bold tracking-wide transition-all shadow-lg shadow-timorRed/25 flex items-center justify-center gap-2">
+                            <span>Belanja Sekarang</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="#filosofi" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold transition-all text-center">
+                            Tentang Mausobu
+                        </a>
+                    </div>
+
+                    <!-- Highlight Keunggulan -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-timorYellow">100%</p>
+                            <p class="text-xs text-zinc-400">Cotton Combed 24s</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-white">DILI COD</p>
+                            <p class="text-xs text-zinc-400">Antar Cepat Area Dili</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-timorRed">ORIGINAL</p>
+                            <p class="text-xs text-zinc-400">Desain Lokal Eksklusif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Visual Kaos Unggulan -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-gradient-to-b from-zinc-900 to-cardBg border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 bg-timorYellow/10 border border-timorYellow/30 text-timorYellow text-xs font-bold rounded-lg">BEST SELLER</span>
+                            <span class="text-zinc-400 text-xs font-mono">#MS-01</span>
+                        </div>
+                        
+                        <!-- SVG Mockup Kaos Hero -->
+                        <div class="my-4 flex justify-center">
+                            <svg viewBox="0 0 300 320" class="w-64 sm:w-72 h-auto shirt-shadow">
+                                <!-- Badan Kaos Hitam -->
+                                <path d="M90,30 L120,20 Q150,35 180,20 L210,30 L275,75 L250,125 L215,105 L215,295 L85,295 L85,105 L50,125 L25,75 Z" fill="#18181B" stroke="#27272A" stroke-width="3"/>
+                                <!-- Kerah -->
+                                <path d="M120,20 Q150,45 180,20 Q150,33 120,20 Z" fill="#09090B" stroke="#3F3F46" stroke-width="2"/>
+                                <!-- Garis Aksen Tais di Lengan -->
+                                <line x1="40" y1="115" x2="63" y2="95" stroke="#DC241F" stroke-width="4"/>
+                                <line x1="45" y1="119" x2="68" y2="99" stroke="#FFC726" stroke-width="2"/>
+                                <line x1="260" y1="115" x2="237" y2="95" stroke="#DC241F" stroke-width="4"/>
+                                <line x1="255" y1="119" x2="232" y2="99" stroke="#FFC726" stroke-width="2"/>
+                                <!-- Desain Sablon: Lafaek & Kutipan -->
+                                <g transform="translate(105, 85)">
+                                    <!-- Siluet Lafaek Geometris -->
+                                    <polygon points="45,5 55,25 75,30 58,45 65,70 45,58 25,70 32,45 15,30 35,25" fill="none" stroke="#FFC726" stroke-width="2.5"/>
+                                    <polygon points="45,15 51,28 64,31 53,41 57,56 45,48 33,56 37,41 26,31 39,28" fill="#DC241F"/>
+                                    <text x="45" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="16" letter-spacing="2">SALA MAUSOBU</text>
+                                    <text x="45" y="106" text-anchor="middle" fill="#FFC726" font-family="Inter, sans-serif" font-size="7" font-weight="bold" letter-spacing="1.5">TIMOR-LESTE PRIDE</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="text-center mt-2">
+                            <h3 class="font-bold text-lg text-white">Edisi "Sala Mausobu" Lafaek</h3>
+                            <p class="text-zinc-400 text-xs mt-1">Sablon Plastisol High-Density • Jet Black</p>
+                            <div class="mt-4 flex items-center justify-between bg-zinc-950/80 px-4 py-3 rounded-2xl border border-zinc-800">
+                                <span class="text-xl font-extrabold text-timorYellow">$15.00 <span class="text-xs font-normal text-zinc-400">USD</span></span>
+                                <a href="#katalog" class="text-xs font-bold bg-white text-black hover:bg-timorYellow px-4 py-2 rounded-xl transition-colors">Pilih Ukuran</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section id="katalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-timorRed font-bold text-xs uppercase tracking-[0.2em]">Katalog Resmi</span>
+                <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1">KOLEKSI KAOS MAUSOBU</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">Pilih desain favoritmu, tentukan ukuran (S – XL), dan masukkan ke keranjang untuk pemesanan cepat via WhatsApp.</p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-timorRed text-white transition-all">Semua Desain</button>
+                <button onclick="filterProducts('budaya')" data-cat="budaya" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all">Budaya & Simbol</button>
+                <button onclick="filterProducts('tetun')" data-cat="tetun" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all">Kutipan Tetun</button>
+            </div>
+        </div>
+
+        <!-- Grid Produk (Diisi otomatis oleh JavaScript) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Kartu produk akan dirender di sini -->
+        </div>
+    </section>
+
+    <!-- Bagian Filosofi Brand -->
+    <section id="filosofi" class="py-16 bg-cardBg border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-darkBg/60 border border-zinc-800">
+                    <div class="w-12 h-12 rounded-xl bg-timorRed/15 border border-timorRed/30 flex items-center justify-center text-timorRed text-xl mb-4">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Warisan Uma Lulik & Lafaek</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Setiap goresan ilustrasi menghormati sejarah dan sakralitas budaya leluhur Timor-Leste, dikemas ulang agar bangga dipakai generasi muda.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-darkBg/60 border border-zinc-800">
+                    <div class="w-12 h-12 rounded-xl bg-timorYellow/15 border border-timorYellow/30 flex items-center justify-center text-timorYellow text-xl mb-4">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Suara Jalanan Tetun</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Ungkapan seperti <em>"Hau sei iha nee maske kanek"</em> dan <em>"Sala mausobu"</em> mencerminkan ketangguhan, humor, dan solidaritas anak muda Dili.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-darkBg/60 border border-zinc-800">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white text-xl mb-4">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Kualitas Distro Premium</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Menggunakan bahan katun 100% yang adem untuk cuaca tropis Dili, dengan jahitan rantai standar distro dan tinta sablon tahan lama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Kontak -->
+    <footer id="kontak" class="bg-darkBg pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-zinc-800">
+                <div>
+                    <span class="font-display text-3xl tracking-wider text-white">MAUSOBU <span class="text-timorRed">STORE</span></span>
+                    <p class="text-zinc-400 text-sm mt-2 max-w-md">Streetwear lokal kebanggaan Timor-Leste. Melayani pengiriman COD area Dili dan pengiriman ke seluruh munisípio.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 text-sm">
+                    <div class="flex items-center gap-3 bg-cardBg px-4 py-3 rounded-xl border border-zinc-800">
+                        <i class="fa-solid fa-location-dot text-timorRed"></i>
+                        <span class="text-zinc-300">Comoro / Colmera, Dili, Timor-Leste</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-cardBg px-4 py-3 rounded-xl border border-zinc-800">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                        <span class="text-zinc-300">+670 7700 0000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4">
+                <p>&copy; 2026 Mausobu Store Timor-Leste. Hak Cipta Dilindungi.</p>
+                <p>Obrigadu barak ba ita-boot nia apoiu!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer / Sidebar Keranjang Belanja -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-cardBg border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Header Keranjang -->
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-darkBg">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-timorYellow text-xl"></i>
+                <h3 class="font-display text-2xl tracking-wide text-white">KERANJANG BELANJA</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Item keranjang dirender via JS -->
+        </div>
+
+        <!-- Form Singkat & Checkout WhatsApp -->
+        <div class="p-5 bg-darkBg border-t border-zinc-800 space-y-4">
+            <!-- Input Nama & Alamat COD -->
+            <div class="space-y-2.5">
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Nama Pemesan *</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Maun João / Mana Maria" class="w-full bg-zinc-900 border border-zinc-700 focus:border-timorYellow rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Alamat / Titik COD (Dili / Munisípio) *</label>
+                    <input type="text" id="customer-address" placeholder="Contoh: Pantai Kelapa / Timor Plaza" class="w-full bg-zinc-900 border border-zinc-700 focus:border-timorYellow rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+            </div>
+
+            <!-- Ringkasan Harga -->
+            <div class="pt-2 border-t border-zinc-800/80 space-y-1.5">
+                <div class="flex justify-between text-xs text-zinc-400">
+                    <span>Total Item</span>
+                    <span id="cart-total-qty">0 pcs</span>
+                </div>
+                <div class="flex justify-between items-center text-base font-bold text-white">
+                    <span>Total Pembayaran</span>
+                    <span id="cart-total-price" class="text-2xl text-timorYellow font-extrabold">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Tombol Checkout WA -->
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-900/30 transition-all active:scale-[0.98]">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Pesan Sekarang via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Logika JavaScript Aplikasi -->
+    <script>
+        // Nomor WhatsApp Admin Mausobu Store (Format internasional Timor-Leste 670)
+        const STORE_WHATSAPP = "67077000000";
+
+        // Data Katalog Produk Mausobu Store
+        const products = [
+            {
+                id: "ms-01",
+                name: "Sala Mausobu - Lafaek Edition",
+                category: "tetun",
+                badge: "TERLARIS",
+                price: 15.00,
+                colorName: "Jet Black",
+                shirtColor: "#18181B",
+                desc: "Ilustrasi buaya keramat (Lafaek) dengan tipografi khas jalanan Dili.",
+                svgGraphic: `
+                    <polygon points="45,5 55,25 75,30 58,45 65,70 45,58 25,70 32,45 15,30 35,25" fill="none" stroke="#FFC726" stroke-width="2.5"/>
+                    <polygon points="45,15 51,28 64,31 53,41 57,56 45,48 33,56 37,41 26,31 39,28" fill="#DC241F"/>
+                    <text x="45" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="16" letter-spacing="2">SALA MAUSOBU</text>
+                    <text x="45" y="106" text-anchor="middle" fill="#FFC726" font-family="Inter, sans-serif" font-size="7" font-weight="bold">DILI STREETWEAR</text>
+                `
+            },
+            {
+                id: "ms-02",
+                name: "Hau Sei Iha Nee Maske Kanek",
+                category: "tetun",
+                badge: "FAVORIT",
+                price: 16.00,
+                colorName: "Charcoal Dark",
+                shirtColor: "#222226",
+                desc: "Kutipan emosional Tetun yang melambangkan ketegaran hati menghadapi ujian hidup.",
+                svgGraphic: `
+                    <rect x="8" y="12" width="74" height="86" rx="4" fill="none" stroke="#DC241F" stroke-width="2"/>
+                    <path d="M45,24 C40,18 30,20 30,29 C30,38 45,47 45,47 C45,47 60,38 60,29 C60,20 50,18 45,24 Z" fill="#DC241F"/>
+                    <line x1="36" y1="36" x2="54" y2="22" stroke="#FFC726" stroke-width="2"/>
+                    <text x="45" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="13" letter-spacing="1">HAU SEI IHA NEE</text>
+                    <text x="45" y="80" text-anchor="middle" fill="#FFC726" font-family="Bebas Neue, sans-serif" font-size="14" letter-spacing="1.5">MASKE KANEK</text>
+                `
+            },
+            {
+                id: "ms-03",
+                name: "Uma Lulik Sacred Heritage",
+                category: "budaya",
+                badge: "KULTURA",
+                price: 17.50,
+                colorName: "Obsidian Black",
+                shirtColor: "#121215",
+                desc: "Arsitektur ikonik rumah adat Uma Lulik Lospalos dengan sentuhan garis emas & merah.",
+                svgGraphic: `
+                    <!-- Atap Tinggi Uma Lulik -->
+                    <polygon points="45,6 22,58 68,58" fill="#DC241F" stroke="#FFC726" stroke-width="2"/>
+                    <line x1="45" y1="6" x2="45" y2="58" stroke="#FFC726" stroke-width="1.5"/>
+                    <!-- Tiang Penyangga -->
+                    <rect x="28" y="58" width="4" height="24" fill="#FFC726"/>
+                    <rect x="58" y="58" width="4" height="24" fill="#FFC726"/>
+                    <rect x="43" y="58" width="4" height="24" fill="#FFFFFF"/>
+                    <text x="45" y="98" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="15" letter-spacing="2">UMA LULIK</text>
+                    <text x="45" y="109" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="6.5" font-weight="bold">TIMOR-LESTE</text>
+                `
+            },
+            {
+                id: "ms-04",
+                name: "Tais Geometric Modern",
+                category: "budaya",
+                badge: "LIMITED",
+                price: 16.50,
+                colorName: "Crimson Red Edition",
+                shirtColor: "#7F1D1D",
+                desc: "Kaos merah marun berani dengan motif tenun Tais tradisional di bagian dada.",
+                svgGraphic: `
+                    <rect x="6" y="25" width="78" height="45" fill="#09090B" stroke="#FFC726" stroke-width="2"/>
+                    <!-- Motif Belah Ketupat Tais -->
+                    <polygon points="22,47 32,33 42,47 32,61" fill="none" stroke="#FFC726" stroke-width="2"/>
+                    <polygon points="48,47 58,33 68,47 58,61" fill="none" stroke="#FFC726" stroke-width="2"/>
+                    <circle cx="32" cy="47" r="3" fill="#DC241F"/>
+                    <circle cx="58" cy="47" r="3" fill="#DC241F"/>
+                    <text x="45" y="88" text-anchor="middle" fill="#FFC726" font-family="Bebas Neue, sans-serif" font-size="15" letter-spacing="2.5">MAUSOBU TAIS</text>
+                `
+            },
+            {
+                id: "ms-05",
+                name: "Lafaek Rai Timor",
+                category: "budaya",
+                badge: "NEW",
+                price: 15.50,
+                colorName: "Jet Black",
+                shirtColor: "#18181B",
+                desc: "Simbol kebanggaan tanah Lorosa'e dengan emblem bintang lima dan siluet pulau Timor.",
+                svgGraphic: `
+                    <circle cx="45" cy="42" r="30" fill="none" stroke="#DC241F" stroke-width="3"/>
+                    <circle cx="45" cy="42" r="24" fill="none" stroke="#FFC726" stroke-width="1.5" stroke-dasharray="4 2"/>
+                    <!-- Bintang -->
+                    <polygon points="45,22 49,34 62,34 51,42 55,54 45,46 35,54 39,42 28,34 41,34" fill="#FFFFFF"/>
+                    <text x="45" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="15" letter-spacing="1.5">RAI TIMOR</text>
+                    <text x="45" y="100" text-anchor="middle" fill="#DC241F" font-family="Inter, sans-serif" font-size="7" font-weight="800">EST. DILI</text>
+                `
+            },
+            {
+                id: "ms-06",
+                name: "Keta Haluha Ita Nia Hun",
+                category: "tetun",
+                badge: "KLASIK",
+                price: 15.00,
+                colorName: "Off-Black Vintage",
+                shirtColor: "#1E1E22",
+                desc: "Pesan pengingat agar selalu ingat asal-usul dan akar budaya di mana pun berada.",
+                svgGraphic: `
+                    <text x="45" y="32" text-anchor="middle" fill="#FFC726" font-family="Bebas Neue, sans-serif" font-size="16" letter-spacing="1.5">KETA HALUHA</text>
+                    <line x1="15" y1="40" x2="75" y2="40" stroke="#DC241F" stroke-width="2.5"/>
+                    <text x="45" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="18" letter-spacing="2">ITA NIA HUN</text>
+                    <text x="45" y="78" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1">MAUSOBU ORIGINAL</text>
+                `
+            }
+        ];
+
+        // State ukuran terpilih untuk tiap kartu produk (default 'L')
+        const selectedSizes = {};
+        products.forEach(p => selectedSizes[p.id] = 'L');
+
+        // State keranjang belanja (disimpan di localStorage agar tidak hilang saat refresh)
+        let cart = JSON.parse(localStorage.getItem('mausobu_cart')) || [];
+
+        // Fungsi membuat SVG Mockup Kaos lengkap berdasarkan warna & grafis produk
+        function generateShirtSVG(product) {
+            return `
+                <svg viewBox="0 0 300 310" class="w-48 sm:w-52 h-auto mx-auto shirt-shadow transition-transform duration-300 group-hover:scale-105">
+                    <!-- Bentuk Kaos -->
+                    <path d="M90,30 L120,20 Q150,35 180,20 L210,30 L275,75 L250,125 L215,105 L215,290 L85,290 L85,105 L50,125 L25,75 Z" 
+                          fill="${product.shirtColor}" stroke="#3F3F46" stroke-width="2.5"/>
+                    <!-- Kerah -->
+                    <path d="M120,20 Q150,44 180,20 Q150,32 120,20 Z" fill="#09090B" stroke="#52525B" stroke-width="1.5"/>
+                    <!-- Tag Leher Mausobu -->
+                    <rect x="142" y="33" width="16" height="6" rx="1" fill="#DC241F"/>
+                    <!-- Area Sablon Dada -->
+                    <g transform="translate(105, 80)">
+                        ${product.svgGraphic}
+                    </g>
+                </svg>
+            `;
+        }
+
+        // Render Katalog Produk
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => {
+                const currentSize = selectedSizes[product.id];
+                return `
+                <div class="group bg-cardBg border border-cardBorder hover:border-zinc-700 rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <!-- Header Kartu -->
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wider bg-timorRed/15 text-timorRed border border-timorRed/30">
+                                ${product.badge}
+                            </span>
+                            <span class="text-xs text-zinc-400 font-medium">${product.colorName}</span>
+                        </div>
+
+                        <!-- Area Visual Kaos -->
+                        <div class="bg-gradient-to-b from-zinc-900/90 to-darkBg rounded-2xl py-6 px-4 mb-5 border border-zinc-800/80 relative overflow-hidden">
+                            ${generateShirtSVG(product)}
+                        </div>
+
+                        <!-- Info Produk -->
+                        <h3 class="text-lg font-bold text-white group-hover:text-timorYellow transition-colors">${product.name}</h3>
+                        <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">${product.desc}</p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-zinc-800/80">
+                        <!-- Pilihan Ukuran -->
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-semibold text-zinc-400">Ukuran:</span>
+                            <div class="flex gap-1.5">
+                                ${['S', 'M', 'L', 'XL'].map(size => `
+                                    <button onclick="selectSize('${product.id}', '${size}')"
+                                        class="w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                            currentSize === size 
+                                            ? 'bg-timorYellow text-black shadow-md shadow-timorYellow/20' 
+                                            : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800 border border-zinc-700/70'
+                                        }">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Harga & Tombol Tambah ke Keranjang -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-zinc-500 block">Harga</span>
+                                <span class="text-xl font-extrabold text-white">$${product.price.toFixed(2)}</span>
+                            </div>
+                            <button onclick="addToCart('${product.id}')" 
+                                class="flex-1 bg-zinc-100 hover:bg-timorRed text-black hover:text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>+ Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Ganti Filter Kategori
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-timorRed text-white transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Pilih Ukuran Kaos
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            const activeCat = document.querySelector('.filter-btn.active').dataset.cat;
+            renderProducts(activeCat);
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            const cartItemKey = `${productId}-${size}`;
+
+            const existingItem = cart.find(item => item.key === cartItemKey);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    key: cartItemKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: size,
+                    shirtColor: product.shirtColor,
+                    qty: 1
+                });
+            }
+
+            saveAndUpdateCart();
+            showToast(`"${product.name}" (Ukuran ${size}) ditambahkan!`);
+        }
+
+        // Ubah Kuantitas Item di Keranjang
+        function updateQty(key, delta) {
+            const index = cart.findIndex(item => item.key === key);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveAndUpdateCart();
+        }
+
+        // Simpan ke localStorage & Render ulang UI Keranjang
+        function saveAndUpdateCart() {
+            localStorage.setItem('mausobu_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // Render Isi Drawer Keranjang
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalQtyEl = document.getElementById('cart-total-qty');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalQtyEl.textContent = `${totalQty} pcs`;
+            totalPriceEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-600 text-2xl mb-4">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="text-white font-semibold">Keranjang masih kosong</p>
+                        <p class="text-xs text-zinc-400 mt-1 max-w-xs">Pilih kaos distro Mausobu favoritmu terlebih dahulu untuk mulai memesan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-darkBg border border-zinc-800 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <!-- Mini Ikon Kaos -->
+                        <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shirt text-xl" style="color: ${item.shirtColor === '#121215' || item.shirtColor === '#18181B' ? '#A1A1AA' : item.shirtColor}"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white leading-snug">${item.name}</h4>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-timorYellow">Size: ${item.size}</span>
+                                <span class="text-xs text-zinc-400">$${item.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Jumlah -->
+                    <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-1">
+                        <button onclick="updateQty('${item.key}', -1)" class="w-7 h-7 rounded-lg hover:bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold w-5 text-center text-white">${item.qty}</span>
+                        <button onclick="updateQty('${item.key}', 1)" class="w-7 h-7 rounded-lg hover:bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buka / Tutup Drawer Keranjang
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Checkout Langsung via WhatsApp
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Keranjang belanja masih kosong!", "error");
+                return;
+            }
+
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+
+            if (!name || !address) {
+                showToast("Mohon isi Nama dan Alamat pengiriman terlebih dahulu.", "error");
+                return;
+            }
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Susun Pesan Otomatis Bahasa Indonesia / Tetun Natural
+            let message = `Bondia Mausobu Store! 🇹🇱\nHau hakarak halo pedidu (Saya ingin memesan):\n\n`;
+            message += `*Data Pemesan:*\n`;
+            message += `• Nama: ${name}\n`;
+            message += `• Alamat/COD: ${address}\n\n`;
+            message += `*Daftar Pesanan:*\n`;
+
+            cart.forEach((item, idx) => {
+                const subtotal = (item.price * item.qty).toFixed(2);
+                message += `${idx + 1}. ${item.name} (Size *${item.size}*) x${item.qty} = $${subtotal}\n`;
+            });
+
+            message += `\n*Total Pembayaran: $${totalPrice.toFixed(2)} USD*\n\n`;
+            message += `Obrigadu barak! Mohon konfirmasi ketersediaan stok.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodedMessage}`;
+            
+            window.open(waUrl, '_blank');
+        }
+
+        // Notifikasi Toast Kustom
+        function showToast(text, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderColor = type === "error" ? "border-timorRed" : "border-timorYellow";
+            const icon = type === "error" ? "fa-circle-exclamation text-timorRed" : "fa-circle-check text-timorYellow";
+
+            toast.className = `pointer-events-auto bg-zinc-900/95 backdrop-blur-md text-white border ${borderColor} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${text}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Inisialisasi Halaman
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
